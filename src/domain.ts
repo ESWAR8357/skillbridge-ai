@@ -95,7 +95,7 @@ export function resumeAnalysis(text: string, jd: string, role: string) {
   const words = new Set(
     (jd.match(/[a-z][a-z.+#-]{2,}/gi) || []).map((s) => s.toLowerCase()),
   );
-  const keywords = [
+  const candidates = [
     ...new Set([
       ...(requirements[role] || []),
       ...Array.from(words)
@@ -119,9 +119,14 @@ export function resumeAnalysis(text: string, jd: string, role: string) {
         .slice(0, 18),
     ]),
   ];
-  const found = keywords.filter((s) =>
-    text.toLowerCase().includes(s.toLowerCase()),
+  const keywords = candidates.filter(
+    (s, i) =>
+      candidates.findIndex((k) => k.toLowerCase() === s.toLowerCase()) === i,
   );
+  const found = keywords.filter((s) => {
+    const escaped = s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(?<![a-z0-9])${escaped}(?![a-z0-9])`, "i").test(text);
+  });
   const missing = keywords.filter((s) => !found.includes(s));
   const tips = [
     ...(!/\d+\s*%|\d+\+/.test(text)
@@ -276,7 +281,7 @@ export type Progress = {
 export const initial: Progress = {
   name: "Alex",
   role: roles[0],
-  skills: ["HTML", "CSS", "JavaScript"],
+  skills: [],
   completed: [],
   history: [],
 };

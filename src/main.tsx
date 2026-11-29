@@ -135,6 +135,10 @@ function App() {
       headers: { "Content-Type": "application/json" },
       body: body ? JSON.stringify(body) : undefined,
     });
+    if (!response.headers.get("content-type")?.includes("application/json"))
+      throw new Error(
+        "Account service unavailable. Explore the local demo or configure the Express API.",
+      );
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Request failed");
     return data;
@@ -532,6 +536,7 @@ function App() {
                               />
                               <Tooltip />
                               <Bar
+                                isAnimationActive={false}
                                 dataKey="score"
                                 fill="#55785f"
                                 radius={[5, 5, 0, 0]}

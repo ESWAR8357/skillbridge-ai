@@ -8,3 +8,5 @@ test-results/
 playwright-report/
 *.zip
 .openai/*credential*
+outputs/
+.cache/

@@ -14,7 +14,7 @@ describe("career logic", () => {
     expect(gaps(roles[0], []).score).toBe(0);
   });
   it("does not award unearned readiness", () =>
-    expect(report(initial).overall).toBe(10));
+    expect(report(initial).overall).toBe(0));
   it("identifies resume gaps without claiming ATS accuracy", () => {
     const a = resumeAnalysis(
       "Education and projects: JavaScript React Git portfolio 30% improvement",

@@ -44,7 +44,9 @@ test("practice filters, explanation and empty state", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Explore demo" }).click();
   await page.getByRole("button", { name: "Practice lab", exact: true }).click();
-  await page.getByRole("combobox", { name: "Topic", exact: true }).selectOption("React");
+  await page
+    .getByRole("combobox", { name: "Topic", exact: true })
+    .selectOption("React");
   await page.getByRole("button", { name: "C Stable record ID" }).click();
   await expect(page.getByText("Nicely done.")).toBeVisible();
   await expect(
@@ -52,7 +54,9 @@ test("practice filters, explanation and empty state", async ({ page }) => {
       "A stable ID preserves component identity across reorderings.",
     ),
   ).toBeVisible();
-  await page.getByRole("combobox", { name: "Difficulty", exact: true }).selectOption("Advanced");
+  await page
+    .getByRole("combobox", { name: "Difficulty", exact: true })
+    .selectOption("Advanced");
   await expect(
     page.getByText("No questions match these filters.", { exact: false }),
   ).toBeVisible();
@@ -94,4 +98,3 @@ test("mobile navigation and no horizontal overflow", async ({ page }) => {
     fullPage: true,
   });
 });
-

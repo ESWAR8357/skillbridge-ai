@@ -1,0 +1,3 @@
+# API design
+GET /api/health → readiness flags. POST /api/auth/register {name,email,password} → name + session cookie. POST /api/auth/login {email,password} → name + cookie. POST /api/logout clears session. GET /api/progress and PUT /api/progress require a valid session. POST /api/interview requires auth and {role,type,level,index,answer,live}; live false returns deterministic rubric, live true calls configured OpenAI. Validation errors 400; origin violation 403; absent/forged session 401; duplicate email 409; unavailable services 503 or generic 500.
+Limits: 64 KB body, global 60/minute, auth 15/15 minutes, interview 10/hour. Cookie httpOnly, sameSite strict, secure in production. Same-origin deployment avoids CORS configuration drift.

@@ -65,7 +65,7 @@ const credentials = z.object({
     .email()
     .max(254)
     .transform((v) => v.toLowerCase()),
-  password: z.string().min(12).max(72),
+  password: z.string().min(12).max(72).refine(v => Buffer.byteLength(v, 'utf8') <= 72, 'Password must be at most 72 UTF-8 bytes'),
   name: z.string().trim().min(1).max(60).optional(),
 });
 app.post(
@@ -213,22 +213,18 @@ app.use(
     _next: express.NextFunction,
   ) => {
     if (err instanceof z.ZodError) {
-      res
-        .status(400)
-        .json({
-          error: "Invalid input",
-          issues: err.issues.map((i) => i.path.join(".")),
-        });
+      res.status(400).json({
+        error: "Invalid input",
+        issues: err.issues.map((i) => i.path.join(".")),
+      });
       return;
     }
     if ((err as { code?: number }).code === 11000) {
       res.status(409).json({ error: "Account already exists" });
       return;
     }
-    res
-      .status(500)
-      .json({
-        error: "Request failed. Check service configuration or try demo mode.",
-      });
+    res.status(500).json({
+      error: "Request failed. Check service configuration or try demo mode.",
+    });
   },
 );

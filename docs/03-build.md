@@ -1,0 +1,3 @@
+# Build
+Implemented React/TypeScript/Tailwind workspace with Lucide branding, Recharts, responsive layouts, local persistence, PDF extraction, interviews, resume matching, skills, learning milestones, practice and JSON reports. Optional Express/Mongoose/JWT/bcrypt API implemented. Live AI is explicit opt-in and disabled by default.
+Challenges: npm blocked by sandbox network (resolved through approved execution); Git metadata write required escalation; PDF.js current API differed from remembered API (fixed using loading-task cleanup). Production binding uses 0.0.0.0 only in production. No hosted MongoDB or API credentials were assumed.

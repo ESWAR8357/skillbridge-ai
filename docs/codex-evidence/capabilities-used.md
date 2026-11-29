@@ -1,0 +1,2 @@
+# Capabilities used
+Actual: Codex desktop chat, terminal/PowerShell, code generation/editing, Git, web research, connected GitHub profile lookup, browser UI interaction, Vitest/Supertest execution, Playwright browser tests, Sites registration. Publication/remote CI results are recorded separately once verified. Skills consulted: Sites and computer-use. No image generation, scheduled task, subagent or external review was used.

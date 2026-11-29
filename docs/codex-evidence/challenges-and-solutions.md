@@ -1,0 +1,2 @@
+# Challenges and solutions
+Dependency network blocked → approved npm execution. Git metadata sandbox restriction → approved Git commands. Local browser sockets blocked → approved development server. PDF API drift → TypeScript caught mismatch; loading-task lifecycle corrected. Missing Playwright browser → use installed Edge locally and Chromium in CI. See review-findings.md and test-report.md for exact verification boundaries.

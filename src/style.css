@@ -8,7 +8,7 @@
   --bg: #f7f8f5;
   --card: #fff;
   --ink: #233c32;
-  --muted: #7c867f;
+  --muted: #606d63;
   --line: #e7eae4;
   --soft: #eef3ec;
 }
@@ -325,7 +325,7 @@ small {
   font-size: 9px;
   font-weight: 650;
   letter-spacing: 1.6px;
-  color: #8a9b77;
+  color: #607548;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -459,7 +459,7 @@ small {
 }
 .art-bottom small {
   display: block;
-  color: #baccad;
+  color: #e1ebd6;
   font-size: 8px;
   margin-top: 4px;
 }
@@ -566,7 +566,7 @@ small {
   background: var(--soft);
   padding: 11px;
   font-size: 10px;
-  color: #7f926d;
+  color: #586d48;
 }
 .steps b {
   font-size: 11px;

@@ -1,0 +1,2 @@
+# API reference
+See api-design.md for request shapes and status codes. Run npm run server with MongoDB and JWT_SECRET configured; Vite proxies /api. Never send a real resume to an untrusted server. Only interview answers explicitly opted into live AI are sent to OpenAI. Account progress stores scores and milestones, not resume text. Authentication uses cookies; no tokens are exposed to frontend JavaScript.

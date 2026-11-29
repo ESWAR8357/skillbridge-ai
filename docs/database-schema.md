@@ -1,0 +1,2 @@
+# Database schema
+User: _id ObjectId; name string (1–60); email unique normalized string; password bcrypt hash (cost 12); progress object validated by Zod before writes. Progress: role enum, skills string[], completed string[], history max 100 entries (kind enum, bounded score, ISO date, short detail). No resume or interview answer content is stored. All updates filter by verified JWT subject. No public user-list endpoint.

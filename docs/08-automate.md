@@ -1,0 +1,2 @@
+# Automate
+GitHub Actions quality workflow runs install, TypeScript lint/check, Vitest unit/API tests, build, npm audit and Playwright. Dependabot checks npm weekly and actions monthly. PR and issue templates included. Local equivalents have been executed; remote run status must be verified after push. No recurring Codex automation or external review was claimed. Release tags are created only for real source state.
