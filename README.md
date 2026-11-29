@@ -3,6 +3,8 @@
 
 A career preparation workspace for students, graduates and career switchers. One connected workflow brings together mock interviews, resume feedback, role skill gaps, learning milestones, technical practice and an exportable readiness report.
 
+[Live demo](https://skillbridge-ai-career.lightsheep5.chatgpt.site) · [Public repository](https://github.com/ESWAR8357/skillbridge-ai) · [Evidence pack](docs/codex-evidence/README.md)
+
 ## Run locally
 Node.js 24+ and npm are required.
 ```
@@ -49,9 +51,11 @@ Local E2E uses installed Edge; CI installs Chromium. See [test report](docs/test
 Understand → Plan → Build → Test → Review → Document → Ship → Automate. See [AGENTS.md](AGENTS.md), [status](PROJECT_STATUS.md) and [evidence](docs/codex-evidence/README.md). Commits record actual completed work, without backdating. No external @codex review has been claimed.
 
 ## Limitations and future work
-Coaching scores are simple heuristics, not verified proficiency, official ATS scores, or hiring predictions. Resume matching uses text signals and cannot review visual PDF formatting or scanned images. Practice bank is intentionally small. Account persistence and live AI require separately configured services. Authentication has no email verification, password recovery or session revocation; do not use as a production identity provider without those additions. A public static demo supports browser-local workflows only. Roadmap resources sometimes link to a general learning index. Streak refinement, larger question banks, qualitative live-AI structured scoring and account recovery are future work.
+Coaching scores are simple heuristics, not verified proficiency, official ATS scores, or hiring predictions. Resume matching uses text signals and cannot review visual PDF formatting or scanned images. Practice bank is intentionally small. Account persistence passed real local MongoDB tests; hosted accounts and live AI require separately configured services. Authentication has no email verification, password recovery or session revocation; do not use as a production identity provider without those additions. A public static demo supports browser-local workflows only. Roadmap resources sometimes link to a general learning index. Streak refinement, larger question banks, qualitative live-AI structured scoring and account recovery are future work.
 
 ## Screenshots
-Actual browser screenshots, when captured, are in `docs/codex-evidence/screenshots/`.
+![Actual desktop dashboard](docs/codex-evidence/screenshots/dashboard.png)
+Additional real dark-theme and mobile captures are in `docs/codex-evidence/screenshots/`.
 
 MIT License. See [user guide](docs/USER_GUIDE.md), [deployment](docs/DEPLOYMENT.md), and [API](docs/API.md).
+

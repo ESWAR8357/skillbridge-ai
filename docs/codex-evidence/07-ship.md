@@ -7,3 +7,5 @@ Actions/files/results: see ../07-ship.md, ../test-report.md, ../review-findings.
 Evidence: actual Git commits, browser screenshots and execution logs. Pending publication and CI must be checked in PROJECT_STATUS.md; this record does not assert unverified success.
 Problems and solutions: see challenges-and-solutions.md.
 Model: see models-used.md.
+## Publication observed
+Sites deployment succeeded for public demo https://skillbridge-ai-career.lightsheep5.chatgpt.site. Public repository https://github.com/ESWAR8357/skillbridge-ai contains genuine local commits. Source SHA and deployment ID are in ../07-ship.md. Release state is in PROJECT_STATUS.md.

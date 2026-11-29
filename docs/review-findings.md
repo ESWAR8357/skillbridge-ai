@@ -10,3 +10,6 @@ Known product limits are disclosed in README rather than represented as verified
 8. Axe found muted-text contrast below WCAG AA: darkened neutral labels, eyebrow and step colors; lightened decorative-card subtitle. Dashboard axe check passed after fixes.
 9. Resume keywords were case-duplicated and substring-based: deduplicate case-insensitively and use token boundaries to distinguish Java from JavaScript.
 10. Seeded skills created initial readiness without a user assessment: start with no selected skills and a zero baseline.
+11. Real MongoDB tests added; initial startup timeout resolved on rerun and allowance increased to 30 seconds. Unicode password byte limit enforced to avoid bcrypt truncation.
+12. PDF extraction succeeded but exact wrapping-label text changed with textarea content; use the stable accessible textbox role. Valid PDF extraction and invalid-file recovery now pass.
+
