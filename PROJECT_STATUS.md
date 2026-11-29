@@ -1,9 +1,22 @@
-# Progress — 2026-11-29
-All eight lifecycle stages implemented and documented. Public static demo deployed and browser-verified. Public repository and genuine history pushed. First remote Quality gates run passed (46227765607). Final verification changes/release pending.
+# Project status — 2026-11-29
+Completed: all eight lifecycle stages; public source with genuine history; AGENTS.md; actual evidence; tested career-preparation demo; optional runnable account API; v1.0.0 public release; GitHub Actions quality and release automation; external Codex review; prepared submission form.
 
-Local checks: 14 unit/API/database tests passed; six combined browser/axe tests passed plus PDF regression under verification. TypeScript/build pass; audit zero vulnerabilities; initial history secret scan no findings.
-Workshop and submission identity confirmed privately: 22 November 2026. Build began 29 November 2026, within one month. One-month anniversary: 22 December 2026; organizer interpretation controls deadline.
-Form is filled with verified links and confirmed personal details, not submitted. Final user confirmation is required by the user's explicit instruction.
-Known limits: public demo uses local browser storage and rule-based coaching; full backend runnable locally, not managed-hosted; live AI untested/disabled; small curated practice bank; no account recovery/email verification. No paid services used.
-## Latest verification
-14 unit/API/database tests and all 7 combined browser/accessibility/PDF tests passed. PR #4 quality gates passed (46228405755); external Codex review completed with no major issues for feb19855af. Paid live AI remains untested. See test-report.md and 05-review.md.
+Verified:
+- 14 unit/API/real-MongoDB tests and 7 browser/accessibility/PDF tests passed.
+- TypeScript/lint/build passed. npm audit: zero reported vulnerabilities.
+- Secret-pattern history scan: 10 commits, no findings (heuristic, not guarantee).
+- Reviewed code feb19855af: no major issues reported by GitHub Codex review. PR #4 merged as 7cad8e72fc08f7cbba2c280062eb054f6caafbfa.
+- Reviewed branch quality run 46228405755 succeeded. Merged-revision/tag runs 46228667958, 46228667948 and 46228662452 succeeded.
+- Public demo deployed and browser-verified. Release v1.0.0 published.
+
+Links:
+- https://skillbridge-ai-career.lightsheep5.chatgpt.site
+- https://github.com/ESWAR8357/skillbridge-ai
+- https://github.com/ESWAR8357/skillbridge-ai/releases/tag/v1.0.0
+- https://github.com/ESWAR8357/skillbridge-ai/tree/main/docs/codex-evidence
+
+Only pending user action: final Google Form submission confirmation. Draft saved with confirmed personal details and verified links. Do not submit without explicit approval.
+
+Known limitations: hosted demo is browser-local/rule-based; full backend runnable and locally tested but not managed-hosted; live AI disabled/untested; small practice bank; no account recovery/email verification. See README and docs/FINAL_REPORT.md. No paid services used.
+
+Workshop confirmed: 22 November 2026. Project began 29 November 2026. One-month anniversary: 22 December 2026 (organizer rules govern exact deadline).
