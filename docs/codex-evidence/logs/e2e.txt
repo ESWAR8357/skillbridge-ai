@@ -3,19 +3,22 @@
 > playwright test
 
 
-Running 6 tests using 3 workers
+Running 7 tests using 4 workers
 
-(node:20732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:11532) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:7604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:17848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:12132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:20544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ok 1 tests\e2e\demo.spec.ts:2:1 › demo skill assessment and interview (2.1s)
-  ok 3 tests\e2e\accessibility.spec.ts:3:1 › dashboard accessibility (2.5s)
-  ok 2 tests\e2e\workflows.spec.ts:3:1 › resume analysis, roadmap persistence and report export (2.9s)
-  ok 4 tests\e2e\workflows.spec.ts:43:1 › practice filters, explanation and empty state (763ms)
-  ok 5 tests\e2e\workflows.spec.ts:64:1 › desktop dashboard screenshot and theme (1.4s)
-  ok 6 tests\e2e\workflows.spec.ts:82:1 › mobile navigation and no horizontal overflow (723ms)
+(node:25492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 tests\e2e\demo.spec.ts:2:1 › demo skill assessment and interview (3.5s)
+  ok 3 tests\e2e\pdf.spec.ts:30:1 › extracts a real PDF locally and recovers from invalid files (3.9s)
+  ok 4 tests\e2e\accessibility.spec.ts:3:1 › dashboard accessibility (4.1s)
+  ok 1 tests\e2e\workflows.spec.ts:3:1 › resume analysis, roadmap persistence and report export (4.4s)
+  ok 5 tests\e2e\workflows.spec.ts:43:1 › practice filters, explanation and empty state (991ms)
+  ok 6 tests\e2e\workflows.spec.ts:64:1 › desktop dashboard screenshot and theme (1.2s)
+  ok 7 tests\e2e\workflows.spec.ts:82:1 › mobile navigation and no horizontal overflow (986ms)
 
-  6 passed (7.1s)
+  7 passed (9.3s)

@@ -65,7 +65,14 @@ const credentials = z.object({
     .email()
     .max(254)
     .transform((v) => v.toLowerCase()),
-  password: z.string().min(12).max(72).refine(v => Buffer.byteLength(v, 'utf8') <= 72, 'Password must be at most 72 UTF-8 bytes'),
+  password: z
+    .string()
+    .min(12)
+    .max(72)
+    .refine(
+      (v) => Buffer.byteLength(v, "utf8") <= 72,
+      "Password must be at most 72 UTF-8 bytes",
+    ),
   name: z.string().trim().min(1).max(60).optional(),
 });
 app.post(

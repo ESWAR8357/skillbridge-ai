@@ -5,26 +5,9 @@
 
  RUN  v5.1.2 D:/GFGProject
 
-stderr | tests/accounts.test.ts
-Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
- GenericMMSError: Instance failed to start within 10000ms
-    at Timeout.<anonymous> (D:\GFGProject\node_modules\mongodb-memory-server-core\lib\util\MongoInstance.js:174:29)
-    at listOnTimeout (node:internal/timers:685:17)
-    at process.processTimers (node:internal/timers:618:7)
 
- ❯ tests/accounts.test.ts (2 tests | 2 skipped) 10028ms
-
-⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
-
- FAIL  tests/accounts.test.ts [ tests/accounts.test.ts ]
-Error: Instance failed to start within 10000ms
- ❯ Timeout.<anonymous> node_modules/mongodb-memory-server-core/src/util/MongoInstance.ts:383:21
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
-
-
- Test Files  1 failed | 2 passed (3)
-      Tests  10 passed | 2 skipped (12)
-   Start at  10:32:36
-   Duration  10.74s (tests 91%, import 8%, transform 1%)
+ Test Files  4 passed (4)
+      Tests  14 passed (14)
+   Start at  10:37:14
+   Duration  2.63s (tests 63%, import 32%, transform 4%, worker 1%)
 
