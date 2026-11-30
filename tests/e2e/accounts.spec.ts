@@ -13,7 +13,8 @@ test("session expiry clears private text before another account signs in", async
     .fill("Private previous account resume");
   await page.request.post("/api/logout");
   await page.getByRole("button", { name: "Skill gaps", exact: true }).click();
-  await page.getByLabel("React", { exact: true }).check();
+  // The 401 immediately unmounts this checkbox; do not wait for its checked state.
+  await page.getByLabel("React", { exact: true }).click();
   await expect(page.getByRole("button", { name: "Get started" })).toBeVisible();
   await signIn(page);
   await page
