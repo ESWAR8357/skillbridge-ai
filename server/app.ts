@@ -8,11 +8,11 @@ import cookieParser from "cookie-parser";
 import helmet from "helmet";
 import { rateLimit } from "express-rate-limit";
 import { z } from "zod";
-import { evaluate, question, roles, initial } from "../src/domain";
-import { connectDatabase } from "./database";
-import { User, Session } from "./models";
-import { publicAuthConfig, verifyProviderToken } from "./identity";
-import { progressSchema } from "./validation";
+import { evaluate, question, roles, initial } from "../src/domain.js";
+import { connectDatabase } from "./database.js";
+import { User, Session } from "./models.js";
+import { publicAuthConfig, verifyProviderToken } from "./identity.js";
+import { progressSchema } from "./validation.js";
 export const app = express();
 app.disable("x-powered-by");
 app.use("/api", (_req, res, next) => {
