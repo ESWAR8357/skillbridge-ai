@@ -10,3 +10,4 @@ playwright-report/
 .openai/*credential*
 outputs/
 .cache/
+.vercel/

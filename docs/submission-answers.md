@@ -18,3 +18,6 @@ Challenges: sandbox networking, Windows Git HTTPS library block, PDF API drift a
 Future improvements: richer curated practice, verified technical proficiency, account recovery, structured live-AI scoring and production database deployment.
 
 The official form currently asks only personal fields and project/repository/evidence/live-or-release links. The additional prose above is supplemental submission material. Final submission requires the user's confirmation after all links are verified.
+
+## Submitted
+The user authorized submission, and the official form confirmed successful receipt. Recorded at 2026-11-29T05:28:33.1219374+00:00 (UTC). The private edit-response URL is intentionally not included in public project files.

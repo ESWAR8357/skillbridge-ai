@@ -1,10 +1,10 @@
+import { signIn } from "./helpers";
 import { test, expect } from "@playwright/test";
 import path from "node:path";
 test("resume analysis, roadmap persistence and report export", async ({
   page,
 }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: "Explore demo" }).click();
+  await signIn(page);
   await page
     .getByRole("button", { name: "Resume studio", exact: true })
     .click();
@@ -26,7 +26,9 @@ test("resume analysis, roadmap persistence and report export", async ({
   await page.getByLabel("HTML", { exact: true }).check();
   await expect(page.getByText("1 of 8 milestones completed")).toBeVisible();
   await page.reload();
-  await page.getByRole("button", { name: "Explore demo" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Let's build your next chapter, Alex." }),
+  ).toBeVisible();
   await page
     .getByRole("button", { name: "Learning roadmap", exact: true })
     .click();
@@ -41,8 +43,7 @@ test("resume analysis, roadmap persistence and report export", async ({
   );
 });
 test("practice filters, explanation and empty state", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: "Explore demo" }).click();
+  await signIn(page);
   await page.getByRole("button", { name: "Practice lab", exact: true }).click();
   await page
     .getByRole("combobox", { name: "Topic", exact: true })
@@ -63,26 +64,24 @@ test("practice filters, explanation and empty state", async ({ page }) => {
 });
 test("desktop dashboard screenshot and theme", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1100 });
-  await page.goto("/");
-  await page.getByRole("button", { name: "Explore demo" }).click();
+  await signIn(page);
   await expect(
     page.getByRole("heading", { name: "Your readiness breakdown" }),
   ).toBeVisible();
   await page.screenshot({
-    path: path.resolve("docs/codex-evidence/screenshots/dashboard.png"),
+    path: path.resolve("docs/codex-evidence/production-accounts/screenshots/dashboard.png"),
     fullPage: true,
   });
   await page.getByRole("button", { name: "Toggle theme" }).click();
   await expect(page.locator(".app")).toHaveClass("app dark");
   await page.screenshot({
-    path: path.resolve("docs/codex-evidence/screenshots/dark.png"),
+    path: path.resolve("docs/codex-evidence/production-accounts/screenshots/dark.png"),
     fullPage: true,
   });
 });
 test("mobile navigation and no horizontal overflow", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-  await page.getByRole("button", { name: "Explore demo" }).click();
+  await signIn(page);
   await page.getByRole("button", { name: "Toggle navigation" }).click();
   await page.getByRole("button", { name: "Skill gaps", exact: true }).click();
   await expect(
@@ -94,7 +93,7 @@ test("mobile navigation and no horizontal overflow", async ({ page }) => {
     ),
   ).toBe(true);
   await page.screenshot({
-    path: path.resolve("docs/codex-evidence/screenshots/mobile.png"),
+    path: path.resolve("docs/codex-evidence/production-accounts/screenshots/mobile.png"),
     fullPage: true,
   });
 });

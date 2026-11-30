@@ -1,0 +1,13 @@
+
+> skillbridge-ai@1.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 D:/GFGProject
+
+
+ Test Files  4 passed (4)
+      Tests  19 passed (19)
+   Start at  11:26:34
+   Duration  3.90s (tests 68%, import 26%, transform 5%)
+

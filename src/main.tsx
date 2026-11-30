@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowUpRight,
@@ -48,6 +48,9 @@ import {
   type Entry,
 } from "./domain";
 import "./style.css";
+import { PublicEntry, AuthPanel } from "./AuthPanel";
+import { useAccount } from "./useAccount";
+import { api } from "./api";
 const nav = [
   ["Overview", LayoutDashboard],
   ["Mock interview", AudioLines],
@@ -58,23 +61,14 @@ const nav = [
   ["Readiness report", TrendingUp],
   ["Settings", Settings],
 ] as const;
-function load(): Progress {
-  try {
-    const p = JSON.parse(localStorage.getItem("skillbridge") || "null");
-    return p &&
-      Array.isArray(p.history) &&
-      Array.isArray(p.skills) &&
-      Array.isArray(p.completed) &&
-      roles.includes(p.role)
-      ? p
-      : structuredClone(initial);
-  } catch {
-    return structuredClone(initial);
-  }
-}
 function App() {
-  const [p, setP] = useState(load),
-    [page, setPage] = useState("Welcome"),
+  const session = useAccount();
+  const { progress: p, update, config } = session;
+  const signed = Boolean(session.account);
+  useEffect(() => {
+    if (session.account) setPage("Overview");
+  }, [session.account?.id]);
+  const [page, setPage] = useState("Welcome"),
     [menu, setMenu] = useState(false),
     [dark, setDark] = useState(
       () => localStorage.getItem("skillbridge-theme") === "dark",
@@ -97,7 +91,6 @@ function App() {
     [topic, setTopic] = useState("All topics"),
     [difficulty, setDifficulty] = useState("All levels"),
     [busy, setBusy] = useState(false),
-    [signed, setSigned] = useState(false),
     [live, setLive] = useState(false),
     [liveFeedback, setLiveFeedback] = useState("");
   const r = report(p),
@@ -106,20 +99,12 @@ function App() {
     setToast(v);
     setTimeout(() => setToast(""), 4500);
   };
-  function update(next: Progress) {
-    setP(next);
-    localStorage.setItem("skillbridge", JSON.stringify(next));
-    if (signed)
-      void api("/progress", "PUT", next).catch(() =>
-        notify("Cloud save failed. Progress is saved on this device."),
-      );
-  }
   function record(kind: Entry["kind"], score: number, detail: string) {
     update({
-      ...p,
+      ...session.current.current,
       history: [
         { kind, score, date: new Date().toISOString(), detail },
-        ...p.history,
+        ...session.current.current.history,
       ].slice(0, 100),
     });
   }
@@ -127,21 +112,6 @@ function App() {
     setPage(v);
     setMenu(false);
     window.scrollTo(0, 0);
-  }
-  async function api(path: string, method = "GET", body?: unknown) {
-    const response = await fetch("/api" + path, {
-      method,
-      credentials: "same-origin",
-      headers: { "Content-Type": "application/json" },
-      body: body ? JSON.stringify(body) : undefined,
-    });
-    if (!response.headers.get("content-type")?.includes("application/json"))
-      throw new Error(
-        "Account service unavailable. Explore the local demo or configure the Express API.",
-      );
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Request failed");
-    return data;
   }
   async function pdf(file?: File) {
     if (!file) return;
@@ -205,7 +175,7 @@ function App() {
     notify("Report exported.");
   }
   const card = (title: string, children: React.ReactNode, extra?: string) => (
-    <section className={"card " + (extra || "")}>
+    <section key={title} className={"card " + (extra || "")}>
       <h3>{title}</h3>
       {children}
     </section>
@@ -231,72 +201,18 @@ function App() {
   const q = quiz[qindex % Math.max(quiz.length, 1)];
   return (
     <div className={dark ? "app dark" : "app"}>
-      {page === "Welcome" ? (
-        <>
-          <header className="landing-nav">
-            <a className="brand" href="#">
-              <span className="brand-icon">
-                <GraduationCap />
-              </span>
-              SkillBridge <b>AI</b>
-            </a>
-            <div>
-              <button className="text-button" onClick={() => go("Settings")}>
-                Sign in
-              </button>
-              <button className="primary" onClick={() => go("Overview")}>
-                Explore demo <ArrowUpRight size={16} />
-              </button>
-            </div>
-          </header>
-          <main className="landing">
-            <span className="eyebrow">
-              <Sparkles size={15} /> YOUR AMBITION. A CLEARER DIRECTION.
-            </span>
-            <h1>
-              Your next chapter.
-              <br />
-              <em>Built on your skills.</em>
-            </h1>
-            <p>
-              Bridge the gap between education and employment.
-              <br />
-              Practice with purpose, discover your gaps, and build a plan that
-              moves you forward.
-            </p>
-            <button className="primary big" onClick={() => go("Overview")}>
-              Find your starting point <ArrowRight size={18} />
-            </button>
-            <small>
-              No signup. No API credits. Your progress stays on your device.
-            </small>
-            <div className="landing-cards">
-              {[
-                [
-                  "01",
-                  "Know where you stand",
-                  "A transparent readiness snapshot, grounded in your practice.",
-                ],
-                [
-                  "02",
-                  "Make every session count",
-                  "Turn interview feedback into your next learning milestone.",
-                ],
-                [
-                  "03",
-                  "See yourself move forward",
-                  "One workspace for skills, resumes, interviews, and progress.",
-                ],
-              ].map(([n, t, d]) => (
-                <article key={n}>
-                  <span>{n}</span>
-                  <h3>{t}</h3>
-                  <p>{d}</p>
-                </article>
-              ))}
-            </div>
-          </main>
-        </>
+      {session.booting ? (
+        <main className="account-loading" role="status">
+          <div className="loading-skeleton" />
+          <p>Loading your account…</p>
+        </main>
+      ) : !signed ? (
+        <PublicEntry
+          config={config}
+          onComplete={session.accept}
+          serviceError={session.serviceError}
+          retry={() => void session.restore()}
+        />
       ) : (
         <>
           <aside className={menu ? "sidebar open" : "sidebar"}>
@@ -305,7 +221,7 @@ function App() {
               href="#"
               onClick={(e) => {
                 e.preventDefault();
-                go("Welcome");
+                go("Overview");
               }}
             >
               <span className="brand-icon">
@@ -342,9 +258,7 @@ function App() {
                 </span>
                 <span>
                   <b>{p.name}</b>
-                  <small>
-                    {signed ? "Connected account" : "Personal workspace"}
-                  </small>
+                  <small>{"Connected account"}</small>
                 </span>
                 <Settings size={17} />
               </button>
@@ -366,7 +280,12 @@ function App() {
               </div>
               <div className="top-actions">
                 <span className="demo-badge">
-                  <i /> Rule-based demo
+                  <i />{" "}
+                  {session.saveState === "saving"
+                    ? "Saving progress…"
+                    : session.saveState === "error"
+                      ? "Save failed"
+                      : "Progress saved"}
                 </span>
                 <button
                   className="icon-button"
@@ -387,6 +306,24 @@ function App() {
               </div>
             </header>
             <main className="content">
+              {session.saveState === "error" && (
+                <div role="alert" className="service-error">
+                  {session.saveError}
+                  <button onClick={session.retrySave}>Retry save</button>
+                  <button
+                    onClick={() => {
+                      if (
+                        window.confirm(
+                          "Reload the latest saved progress? Unsaved edits will be discarded.",
+                        )
+                      )
+                        void session.restore();
+                    }}
+                  >
+                    Reload saved progress
+                  </button>
+                </div>
+              )}
               <div className="page-heading">
                 <div>
                   <span className="eyebrow">YOUR CAREER, IN MOTION</span>
@@ -694,16 +631,17 @@ function App() {
                       <label className="check-row">
                         <input
                           type="checkbox"
+                          disabled={!config.ai}
                           checked={live}
                           onChange={(e) => setLive(e.target.checked)}
                         />
-                        Use live AI (signed-in, configured server only; sends
-                        answer to OpenAI)
+                        Use live AI (sends your answer to OpenAI; available when
+                        enabled)
                       </label>
                       <div className="notice">
-                        Demo uses a simple rubric for examples, trade-offs,
-                        testing, and answer length. It cannot verify technical
-                        correctness.
+                        Coaching uses a transparent rubric for examples,
+                        trade-offs, testing, and answer length. It cannot verify
+                        technical correctness.
                       </div>
                     </>,
                   )}
@@ -730,14 +668,18 @@ function App() {
                           if (live) {
                             setBusy(true);
                             try {
-                              const data = await api("/interview", "POST", {
-                                role: p.role,
-                                type,
-                                level,
-                                index,
-                                answer,
-                                live: true,
-                              });
+                              const data = await api<{ feedback: string }>(
+                                "/interview",
+                                "POST",
+                                {
+                                  role: p.role,
+                                  type,
+                                  level,
+                                  index,
+                                  answer,
+                                  live: true,
+                                },
+                              );
                               setLiveFeedback(data.feedback);
                               notify(
                                 "Live AI feedback received. It does not contribute to rubric scores.",
@@ -752,7 +694,7 @@ function App() {
                           const f = evaluate(answer);
                           setFeedback(f);
                           record("Interview", f.score, `${type} · ${p.role}`);
-                          notify("Interview answer saved.");
+                          notify("Interview evaluated. Saving your score…");
                         }}
                       >
                         {busy ? "Evaluating…" : "Evaluate answer"}{" "}
@@ -947,7 +889,7 @@ function App() {
                         className="primary"
                         onClick={() => {
                           record("Skills", gap.score, p.role);
-                          notify("Skill snapshot saved.");
+                          notify("Skill snapshot updated. Saving…");
                         }}
                       >
                         Save assessment <Check size={16} />
@@ -1313,8 +1255,8 @@ function App() {
                         Switch to {dark ? "light" : "dark"} theme
                       </button>
                       <p className="notice">
-                        Local demo progress is stored on this device. Avoid
-                        shared computers for personal information.
+                        Your progress is saved to your private account. Resume
+                        text is not stored.
                       </p>
                       <button
                         className="text-button"
@@ -1322,112 +1264,74 @@ function App() {
                         onClick={() => {
                           if (
                             window.confirm(
-                              "Reset all demo progress on this device?",
+                              "Reset all saved progress for your account? This will clear your assessments and milestones.",
                             )
                           ) {
-                            update(structuredClone(initial));
-                            notify("Demo progress reset.");
+                            update({
+                              ...structuredClone(initial),
+                              name: p.name,
+                            });
+                            notify("Progress reset. Saving changes…");
                           }
                         }}
                       >
-                        Reset local progress
+                        Reset account progress
                       </button>
                     </form>,
                   )}
                   {card(
-                    signed ? "Connected account" : "Save across devices",
-                    signed ? (
-                      <>
-                        <p>
-                          Your account is connected. New progress is
-                          synchronized.
-                        </p>
-                        <button
-                          className="secondary"
-                          onClick={async () => {
-                            await api("/logout", "POST");
-                            setSigned(false);
-                            notify("Signed out. Local demo is available.");
+                    "Account & sign-in",
+                    <>
+                      <p>
+                        {session.account?.email ||
+                          session.account?.phoneNumber ||
+                          "Your connected account"}
+                      </p>
+                      <p>
+                        Progress is private to this account and available across
+                        devices.{" "}
+                        <b>
+                          {session.saveState === "saved"
+                            ? "All changes saved."
+                            : session.saveState === "saving"
+                              ? "Saving changes…"
+                              : "Changes need attention."}
+                        </b>
+                      </p>
+                      <button
+                        className="secondary"
+                        disabled={session.saveState !== "saved"}
+                        onClick={async () => {
+                          try {
+                            await session.logout();
+                            setText("");
+                            setJd("");
+                            setAnalysis(null);
+                            setAnswer("");
+                            setFeedback(null);
+                            setLiveFeedback("");
+                            setPage("Welcome");
+                            notify("Signed out securely.");
+                          } catch (error) {
+                            notify((error as Error).message);
+                          }
+                        }}
+                      >
+                        Sign out
+                      </button>
+                      {session.saveState === "saved" && (
+                        <AuthPanel
+                          config={config}
+                          onComplete={(data) => {
+                            session.accept(data);
+                            notify("Sign-in method connected.");
+                            setPage("Settings");
                           }}
-                        >
-                          Sign out
-                        </button>
-                      </>
-                    ) : (
-                      <>
-                        <p>
-                          Optional accounts require the Express API and MongoDB.
-                          The demo works without either.
-                        </p>
-                        <form
-                          onSubmit={async (e) => {
-                            e.preventDefault();
-                            setBusy(true);
-                            const data = new FormData(e.currentTarget);
-                            const action = String(data.get("action"));
-                            try {
-                              await api("/auth/" + action, "POST", {
-                                name: String(data.get("name")),
-                                email: String(data.get("email")),
-                                password: String(data.get("password")),
-                              });
-                              const remote = await api("/progress");
-                              setSigned(true);
-                              if (remote.progress) {
-                                setP(remote.progress);
-                                localStorage.setItem(
-                                  "skillbridge",
-                                  JSON.stringify(remote.progress),
-                                );
-                              }
-                              notify("Account connected.");
-                            } catch (e) {
-                              notify(
-                                (e as Error).message ||
-                                  "Server unavailable. Use demo mode.",
-                              );
-                            } finally {
-                              setBusy(false);
-                            }
-                          }}
-                        >
-                          <label className="field">
-                            Name
-                            <input name="name" required maxLength={60} />
-                          </label>
-                          <label className="field">
-                            Email
-                            <input
-                              name="email"
-                              type="email"
-                              required
-                              maxLength={254}
-                            />
-                          </label>
-                          <label className="field">
-                            Password (12–72 characters)
-                            <input
-                              name="password"
-                              type="password"
-                              required
-                              minLength={12}
-                              maxLength={72}
-                            />
-                          </label>
-                          <label className="field">
-                            Action
-                            <select name="action">
-                              <option value="login">Sign in</option>
-                              <option value="register">Create account</option>
-                            </select>
-                          </label>
-                          <button className="primary" disabled={busy}>
-                            {busy ? "Connecting…" : "Continue securely"}{" "}
-                            <ShieldCheck size={16} />
-                          </button>
-                        </form>
-                      </>
-                    ),
+                          linkMode
+                          linkUid={session.account?.firebaseUid}
+                        />
+                      )}
+                    </>,
                   )}
                 </div>
               )}
