@@ -152,7 +152,7 @@ export function resumeAnalysis(text: string, jd: string, role: string) {
     found,
     missing,
     tips,
-    mode: "Rule-based demo",
+    mode: "Rubric-based coaching",
     notice:
       "Estimated compatibility, not an official employer ATS score. Text extraction cannot assess visual PDF formatting.",
   };
@@ -202,7 +202,7 @@ export function evaluate(answer: string) {
     ],
     sample:
       "In a project, I first clarified the requirement and implemented the smallest reliable approach. I compared an alternative against complexity and performance costs. I verified the result with unit tests and measured the outcome. Replace these general statements with accurate details from your own work.",
-    mode: "Rule-based demo",
+    mode: "Rubric-based coaching",
   };
 }
 export const practice = [
@@ -279,7 +279,7 @@ export type Progress = {
   history: Entry[];
 };
 export const initial: Progress = {
-  name: "Alex",
+  name: "Member",
   role: roles[0],
   skills: [],
   completed: [],

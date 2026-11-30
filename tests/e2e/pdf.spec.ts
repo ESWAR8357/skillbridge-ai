@@ -1,3 +1,4 @@
+import { signIn } from "./helpers";
 import { test, expect } from "@playwright/test";
 function pdfBuffer() {
   const content =
@@ -30,36 +31,30 @@ function pdfBuffer() {
 test("extracts a real PDF locally and recovers from invalid files", async ({
   page,
 }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: "Explore demo" }).click();
+  await signIn(page);
   await page
     .getByRole("button", { name: "Resume studio", exact: true })
     .click();
-  await page
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "synthetic-resume.pdf",
-      mimeType: "application/pdf",
-      buffer: pdfBuffer(),
-    });
-  await expect(page.getByRole("textbox", { name:"Resume text", exact: true })).toHaveValue(
-    /Education Projects React/,
-  );
+  await page.locator("input[type=file]").setInputFiles({
+    name: "synthetic-resume.pdf",
+    mimeType: "application/pdf",
+    buffer: pdfBuffer(),
+  });
+  await expect(
+    page.getByRole("textbox", { name: "Resume text", exact: true }),
+  ).toHaveValue(/Education Projects React/);
   await expect(page.getByRole("status")).toContainText("Nothing was uploaded");
   await page.getByRole("button", { name: "Analyze resume" }).click();
   await expect(page.getByText("Skills found")).toBeVisible();
-  await page
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "invalid.pdf",
-      mimeType: "application/pdf",
-      buffer: Buffer.from("not a PDF"),
-    });
+  await page.locator("input[type=file]").setInputFiles({
+    name: "invalid.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("not a PDF"),
+  });
   await expect(page.getByRole("status")).not.toContainText(
     "Nothing was uploaded",
   );
-  await expect(page.getByRole("textbox", { name:"Resume text", exact: true })).toHaveValue(
-    /Education Projects React/,
-  );
+  await expect(
+    page.getByRole("textbox", { name: "Resume text", exact: true }),
+  ).toHaveValue(/Education Projects React/);
 });
-

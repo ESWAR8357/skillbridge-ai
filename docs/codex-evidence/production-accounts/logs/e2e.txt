@@ -1,0 +1,35 @@
+
+> skillbridge-ai@1.0.0 e2e
+> playwright test
+
+[WebServer] (node:23940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:38748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:26152) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 5 workers
+
+(node:30516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21512) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34120) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15704) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  4 tests\e2e\accounts.spec.ts:4:1 › anonymous visitors cannot enter a workspace; signup persists a real session (5.8s)
+  ok  1 tests\e2e\demo.spec.ts:3:1 › authenticated skill assessment and interview (6.3s)
+  ok  2 tests\e2e\pdf.spec.ts:31:1 › extracts a real PDF locally and recovers from invalid files (6.2s)
+  ok  5 tests\e2e\accessibility.spec.ts:4:1 › dashboard accessibility (5.7s)
+  ok  3 tests\e2e\workflows.spec.ts:4:1 › resume analysis, roadmap persistence and report export (7.3s)
+  ok  6 tests\e2e\accounts.spec.ts:46:1 › save failures are visible and retry persists progress (2.5s)
+  ok  7 tests\e2e\workflows.spec.ts:45:1 › practice filters, explanation and empty state (1.4s)
+  ok  8 tests\e2e\accounts.spec.ts:73:1 › providers unavailable without configuration; no fake OTP or account is created (794ms)
+  ok  9 tests\e2e\workflows.spec.ts:65:1 › desktop dashboard screenshot and theme (1.4s)
+  ok 10 tests\e2e\workflows.spec.ts:82:1 › mobile navigation and no horizontal overflow (1.2s)
+
+  10 passed (19.0s)
