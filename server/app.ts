@@ -316,7 +316,12 @@ app.put(
     if (body.userId !== String(res.locals.user._id))
       throw fail(403, "Account changed. Reload before saving.");
     const user = await User.findOneAndUpdate(
-      { _id: res.locals.user._id, revision: body.revision },
+      {
+        _id: res.locals.user._id,
+        ...(body.revision === 0
+          ? { $or: [{ revision: 0 }, { revision: { $exists: false } }] }
+          : { revision: body.revision }),
+      },
       {
         $set: { progress: body.progress, name: body.progress.name },
         $inc: { revision: 1 },

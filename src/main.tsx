@@ -63,6 +63,11 @@ const nav = [
 ] as const;
 function App() {
   const session = useAccount();
+  return (
+    <Workspace key={session.account?.id || "signed-out"} session={session} />
+  );
+}
+function Workspace({ session }: { session: ReturnType<typeof useAccount> }) {
   const { progress: p, update, config } = session;
   const signed = Boolean(session.account);
   useEffect(() => {

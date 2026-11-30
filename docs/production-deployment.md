@@ -10,6 +10,8 @@
 8. After the new application is verified, update the old challenge entrypoint to direct visitors to the production URL. Keep original evidence and release history.
 
 ## Secret handling
+For a database used by v1, stop all API instances and take a backup before upgrading. Run `node scripts/migrate-account-indexes.mjs` with the private environment configured, then start the new API only after success. The migration replaces the old non-sparse email index and initializes missing revisions; the maintenance window prevents writes while the unique index is rebuilt. It is repeatable. The new isolated SkillBridge database has no legacy accounts and does not require this migration.
+
 .env is ignored by Git. The owner entered database credentials locally and explicitly approved transmitting the project .env to Vercel settings. Do not echo its contents, include it in logs/screenshots or publish it as a static asset. The initial env import was rejected by automatic review until exact payload/destination approval was supplied. Extension file-URL access was separately enabled by the owner; no security setting was changed silently.
 
 ## Operational limits

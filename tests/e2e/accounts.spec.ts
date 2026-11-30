@@ -1,6 +1,26 @@
 import { test, expect } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { signIn } from "./helpers";
+test("session expiry clears private text before another account signs in", async ({
+  page,
+}) => {
+  await signIn(page);
+  await page
+    .getByRole("button", { name: "Resume studio", exact: true })
+    .click();
+  await page
+    .getByLabel("Resume text", { exact: true })
+    .fill("Private previous account resume");
+  await page.request.post("/api/logout");
+  await page.getByRole("button", { name: "Skill gaps", exact: true }).click();
+  await page.getByLabel("React", { exact: true }).check();
+  await expect(page.getByRole("button", { name: "Get started" })).toBeVisible();
+  await signIn(page);
+  await page
+    .getByRole("button", { name: "Resume studio", exact: true })
+    .click();
+  await expect(page.getByLabel("Resume text", { exact: true })).toHaveValue("");
+});
 test("anonymous visitors cannot enter a workspace; signup persists a real session", async ({
   page,
 }) => {
@@ -137,3 +157,4 @@ test("another device cannot overwrite newer saved progress", async ({
     await secondContext.close();
   }
 });
+

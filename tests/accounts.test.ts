@@ -50,6 +50,23 @@ function identity(uid: string, provider = "google.com", email?: string) {
   };
 }
 describe("real database production account workflows", () => {
+  it("atomically upgrades a legacy missing revision without allowing stale saves", async () => {
+    const agent = request.agent(app);
+    const account = await register(agent, "Legacy", "legacy@example.test");
+    await User.collection.updateOne(
+      { _id: new mongoose.Types.ObjectId(account.body.user.id) },
+      { $unset: { revision: "" } },
+    );
+    const body = {
+      userId: account.body.user.id,
+      progress: initial,
+      revision: 0,
+    };
+    const first = await agent.put("/api/progress").send(body);
+    expect(first.status).toBe(200);
+    expect(first.body.revision).toBe(1);
+    expect((await agent.put("/api/progress").send(body)).status).toBe(409);
+  });
   it("hashes passwords, restores sessions, persists progress and isolates accounts", async () => {
     const alice = request.agent(app),
       bob = request.agent(app);

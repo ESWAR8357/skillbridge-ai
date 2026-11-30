@@ -33,7 +33,7 @@ try {
     http,
     dir: process.cwd(),
     url: "https://github.com/ESWAR8357/skillbridge-ai.git",
-    ref: "main",
+    ref: process.argv[2] || "main",
     onAuth: () => ({
       username: fields.username || "x-access-token",
       password: fields.password,
