@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { User, Session } from "./models";
+import { User, Session } from "./models.js";
 let connecting: Promise<unknown> | undefined;
 export async function connectDatabase() {
   if (connecting) {

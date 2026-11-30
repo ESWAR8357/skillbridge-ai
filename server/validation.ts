@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { roles } from "../src/domain";
+import { roles } from "../src/domain.js";
 export const entrySchema = z.object({
   kind: z.enum(["Interview", "Resume", "Practice", "Skills"]),
   score: z.number().min(0).max(100),

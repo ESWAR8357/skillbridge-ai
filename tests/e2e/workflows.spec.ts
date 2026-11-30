@@ -25,6 +25,7 @@ test("resume analysis, roadmap persistence and report export", async ({
     .click();
   await page.getByLabel("HTML", { exact: true }).check();
   await expect(page.getByText("1 of 8 milestones completed")).toBeVisible();
+  await expect(page.getByText("Progress saved", { exact: true })).toBeVisible();
   await page.reload();
   await expect(
     page.getByRole("heading", { name: "Let's build your next chapter, Alex." }),

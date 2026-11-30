@@ -1,4 +1,4 @@
-import { app } from "./app";
+import { app } from "./app.js";
 import express from "express";
 if (process.env.NODE_ENV === "production") {
   app.use(express.static("dist"));
